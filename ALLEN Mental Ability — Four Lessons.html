@@ -1,0 +1,140 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Four Mental Ability Lessons</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f4;color:#173633;font:16px/1.55 system-ui}header{background:#123d36;color:white;padding:2.5rem max(1rem,calc((100% - 1050px)/2))}h1,h2{font-family:Georgia}h1{font-size:clamp(2rem,5vw,3.2rem);margin:0}main,nav{max-width:1050px;margin:auto;padding:1rem}nav{display:flex;flex-wrap:wrap;gap:8px}a{color:#126656}nav a,button{border:1px solid #accbc1;background:white;border-radius:8px;padding:.55rem .85rem;font:inherit;color:#134c42;cursor:pointer}section{margin:2rem 0 4rem}article,aside{background:white;border:1px solid #cbded6;border-radius:12px;margin:1rem 0;padding:1.15rem}aside{background:#e2f3eb}h3,h4{margin:.2rem 0 .65rem}details{margin-top:1rem}summary{cursor:pointer;font-weight:700;color:#126656}.options{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:.55rem}.options button{width:100%}.right{background:#caf1db}.wrong{background:#ffe4d8}.feedback{min-height:1.5em;margin:.5rem 0}svg{display:block;max-width:100%;margin:auto;height:auto}pre{font:1.2rem/1.65 ui-monospace,monospace;background:#eff5f0;padding:.7rem;overflow:auto;text-align:center}.level{border-bottom:2px solid #b6d9ca;padding-bottom:.4rem}:focus-visible{outline:3px solid #cf7900;outline-offset:2px}
+.puzzle-table{border-collapse:collapse;margin:1rem auto;background:#f6faf7;font-variant-numeric:tabular-nums;text-align:center}.puzzle-table th,.puzzle-table td{padding:.55rem clamp(.5rem,3vw,1.7rem);border:1px solid #b9d1c5}.puzzle-table th{background:#d7eee3}.puzzle-table .blank{background:#ffe3aa;color:#563600;font-size:1.15em;font-weight:800}.tricks{border-left:4px solid #238065;padding:.8rem 1rem;background:#eff8f3;border-radius:6px;margin:1rem 0}.tricks ul{margin:.35rem 0;padding-left:1.3rem}</style><header><h1>Four Mental Ability Lessons</h1><p>Class 9 entrance practice · 2 easy, 8 medium and 5 hard questions per topic</p></header><nav id="nav"></nav><main id="main"></main><noscript>Enable JavaScript in your browser to use the diagrams and practice questions.</noscript>
+<script>
+const levels=['Easy','Medium','Hard'];
+const level=i=>i<2?0:i<10?1:2;
+const shuffle=(arr,seed)=>{const copy=[...arr];for(let i=copy.length-1;i>0;i--){seed=(seed*1664525+1013904223)>>>0;const j=seed%(i+1);[copy[i],copy[j]]=[copy[j],copy[i]]}return copy};
+const numeric=(prompt,diagram,n,proof,i,wrong=[n-1,n+1,n+2])=>({prompt,diagram,answer:String(n),proof,options:shuffle([...new Set([n,...wrong,n+3,n+4])].slice(0,4).map(String),165+i)});
+const missingData=[
+[[2,3],[4,8],[6,7],(a,b)=>a+b,'a + b','Add the first two numbers.'],
+[[2,3],[5,3],[4,5],(a,b)=>a*b,'a × b','Multiply the first two numbers.'],
+[[2,3],[4,8],[6,7],(a,b)=>a*b+1,'a × b + 1','Multiply, then add one.'],
+[[3,2],[4,6],[5,4],(a,b)=>2*a+b,'2 × a + b','Double the first number, then add the second.'],
+[[9,2],[11,3],[15,5],(a,b)=>a-b+3,'a − b + 3','Subtract the second number, then add three.'],
+[[3,2],[5,4],[7,6],(a,b)=>a*a+b,'a² + b','Square the first number, then add the second.'],
+[[2,3],[4,8],[6,7],(a,b)=>(a+b)*2,'2 × (a + b)','Add the pair, then double the sum.'],
+[[4,2],[6,3],[9,4],(a,b)=>a*b-b,'a × b − b','Multiply the pair, then subtract the second number.'],
+[[8,2],[15,3],[18,3],(a,b)=>a/b+2,'a ÷ b + 2','Divide the first number by the second, then add two.'],
+[[9,3],[9,2],[12,4],(a,b)=>(a-b)*3,'3 × (a − b)','Find the difference, then triple it.'],
+[[4,2],[7,4],[9,5],(a,b)=>a*a-b*b,'a² − b²','Square each number separately and subtract the squares.'],
+[[3,2],[5,2],[7,4],(a,b)=>(a+b)*(a-b),'(a + b) × (a − b)','Multiply the sum by the difference. The result equals the difference of the squares.'],
+[[5,2],[7,3],[9,4],(a,b)=>(a-b)**2+a,'(a − b)² + a','Subtract first, square that difference, then add the first number.'],
+[[3,2],[5,3],[7,4],(a,b)=>a*b+a+b,'a × b + a + b','Add the two inputs to their product.'],
+[[4,3],[6,2],[7,4],(a,b)=>a**2+2*b**2,'a² + 2 × b²','Square each input, double only the second square, then add.']
+];
+const missing=missingData.map(([x,y,z,fn,rule,why],i)=>{const n=fn(...z);const line=(p,o)=>p.join('     ')+'    →    '+o;
+let choices=[fn(z[1],z[0]),z[0]*z[1],(z[0]+z[1])**2,n+1];
+if(i===11)choices=[(z[0]-z[1])**2,(z[0]+z[1])**2,z[0]*z[1]];
+return numeric('Use the same rule in every row. What replaces the question mark?', '<pre>'+[line(x,fn(...x)),line(y,fn(...y)),line(z,'?')].join('\n')+'</pre>',n,why+' The rule '+rule+' gives '+fn(...x)+' and '+fn(...y)+' in the first two rows. With a = '+z[0]+' and b = '+z[1]+', it gives '+n+'.',i+13,choices)});
+const shapes=[
+[[0,0],[1,0],[0,1]],[[0,0],[1,0],[2,0],[2,1]],[[0,0],[1,0],[0,1],[0,2],[1,2]],[[1,0],[2,0],[1,1],[0,2],[1,2]],[[0,0],[0,1],[1,1],[2,1],[2,2]],[[2,0],[2,1],[1,1],[1,2],[0,2]],[[0,0],[0,1],[1,1],[1,2]],[[0,0],[1,0],[2,0],[1,1],[1,2],[2,2]],[[0,0],[1,0],[0,1],[1,1],[0,2]],[[2,0],[2,1],[0,2],[1,2],[2,2]],[[0,0],[2,0],[0,1],[1,1],[1,2]],[[0,0],[1,0],[0,1],[2,1],[2,2]],[[0,0],[2,0],[1,1],[0,2],[1,2]],[[0,0],[1,0],[2,0],[0,1],[2,1],[1,2]],[[0,0],[1,0],[1,1],[2,1],[0,2],[1,2]]
+];
+const svg=(w,h,body,label)=>'<svg width="'+w+'" viewBox="0 0 '+w+' '+h+'" role="img" aria-label="'+label+'">'+body+'</svg>';
+function picture(points,axis=''){
+const marks=points.map(([x,y,k])=>'<rect x="'+(14+26*x)+'" y="'+(14+26*y)+'" width="23" height="23" rx="3" fill="'+(k?'#bd590e':'#136451')+'"/>').join('');
+const grid=[0,1,2].flatMap(x=>[0,1,2].map(y=>'<rect x="'+(13+26*x)+'" y="'+(13+26*y)+'" width="26" height="26" fill="none" stroke="#c2d5cd"/>')).join('');
+const border=axis==='m'?'<path d="M98 10V97" stroke="#b34a18" stroke-width="3"/>':axis==='w'?'<path d="M10 98H97" stroke="#b34a18" stroke-width="3"/>':'';
+return svg(106,106,grid+marks+border,'Grid with '+points.map(([x,y,k])=>(k?'orange':'green')+' square at row '+(y+1)+' column '+(x+1)).join(', ')+(axis?' and a reflection line':''));
+}
+function reflections(axis){
+return shapes.map((pts,i)=>{
+ const source=pts.map(([x,y],k)=>[axis==='w'?2-y:x,axis==='w'?x:y,i>=10&&(k===0||i>=13&&k===pts.length-1)?1:0]);
+ const flip=(a,b)=>source.map(([x,y,k])=>[a?2-x:x,b?2-y:y,k]);
+ const correct=flip(axis==='m',axis==='w');
+ const key=p=>p.map(q=>q.join('')).sort().join('|');
+ const candidates=[correct,source,flip(axis==='w',axis==='m'),flip(true,true),source.map(([x,y,k])=>[2-y,x,k]),source.map(([x,y,k])=>[y,2-x,k])];
+ for(let spot=0;spot<9;spot++)for(let j=0;j<source.length;j++){let x=spot%3,y=Math.floor(spot/3);if(!source.some(([a,b])=>x===a&&y===b))candidates.push(source.map((p,l)=>l===j?[x,y,p[2]]:p))}
+ const distinct=[...new Map(candidates.map(p=>[key(p),p])).values()].slice(0,4);
+ if(distinct.length!==4)throw Error('Incomplete choices');
+ const options=shuffle(distinct,61+i*17);
+ const anchor=correct[0], old=source[0];
+ return {prompt:axis==='m'?'Which option shows the image in the vertical mirror on the right?':'Which option shows the image in the water directly below the grid?',diagram:picture(source,axis),options:options.map(p=>picture(p)),answer:options.findIndex(p=>key(p)===key(correct)),proof:(axis==='m'?'Keep each row the same and reverse the columns: 1 ↔ 3, and 2 stays in the middle. ':'Keep each column the same and reverse the rows: 1 ↔ 3, and 2 stays in the middle. ')+'The '+(old[2]?'orange':'first marked')+' square at row '+(old[1]+1)+', column '+(old[0]+1)+' moves to row '+(anchor[1]+1)+', column '+(anchor[0]+1)+'. Apply that to every square, keeping its colour.'};
+});
+}
+function vennDiagram(sets,values=[],outside='?'){
+ const three=sets.length===3;
+ const circles=three?[[150,113],[250,113],[200,180]]:[[147,119],[253,119]];
+ const positions=three?[[105,100],[295,100],[200,226],[200,78],[143,169],[257,169],[200,137]]:[[101,122],[299,122],[200,122]];
+ const markers=positions.map(([x,y],i)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" dominant-baseline="middle" font-size="17">'+(values[i]??'·')+'</text>').join('');
+ const names=three?[[92,39],[308,39],[200,272]]:[[110,35],[290,35]];
+ const art='<rect x="3" y="3" width="394" height="'+(three?282:222)+'" rx="10" fill="#fbfdfa" stroke="#a6c6b7"/>'+circles.map(([x,y],i)=>'<circle cx="'+x+'" cy="'+y+'" r="'+(three?81:85)+'" fill="'+['#60b796','#e9b750','#819cdf'][i]+'" fill-opacity=".28" stroke="'+['#267e63','#916600','#4669a7'][i]+'" stroke-width="2"/>').join('')+markers+names.map(([x,y],i)=>'<text x="'+x+'" y="'+y+'" font-size="16" font-weight="700" text-anchor="middle">'+sets[i]+'</text>').join('')+'<text x="381" y="'+(three?266:205)+'" text-anchor="end" font-size="13">Outside '+outside+'</text>';
+ return svg(400,three?290:230,art,'Venn diagram for '+sets.join(', ')+'. '+(values.length?'Regions: '+values.join(', ')+'. Outside: '+outside: 'Blank regions to fill.'));
+}
+const twoSets=[
+[30,18,14,6,'both'],[25,14,10,4,'only A'],[36,19,17,8,'neither'],[42,24,21,11,'exactly one'],[50,28,24,9,'at least one'],[40,23,19,7,'only B'],
+[45,25,22,8,'both','at least one'],[48,26,23,10,'both','neither'],[60,34,29,15,'both','exactly one'],[52,33,27,12,'neither','only A']
+];
+const venn=twoSets.map(([total,a,b,ab,target,clue],i)=>{
+ const counts={'only A':a-ab,'only B':b-ab,both:ab,'at least one':a+b-ab,'exactly one':a+b-2*ab,neither:total-a-b+ab};
+ const labels={both:'are in both sets', 'only A':'are in A only','only B':'are in B only','exactly one':'are in exactly one set','at least one':'are in at least one set',neither:'are in neither set'};
+ const steps={'at least one':'Subtract the union from A + B to get the overlap. ',neither:'Subtract the outside count from the total to get the union. Then subtract the union from A + B. ','exactly one':'A + B counts people in both sets twice. Subtract the exactly-one count and halve the difference. ','only A':'Subtract A only from A to get the overlap. '};
+ return numeric('There are '+total+' students. A has '+a+' and B has '+b+'. '+(clue?counts[clue]+' '+labels[clue]:ab+' are in both sets')+'. How many '+labels[target]+'?',vennDiagram(['A','B']),counts[target],(steps[clue]||'Start by putting the given overlap in the middle. ')+'The overlap is '+ab+'. A only = '+a+' − '+ab+' = '+counts['only A']+' and B only = '+b+' − '+ab+' = '+counts['only B']+'. The three inside regions add to '+counts['at least one']+', leaving '+counts.neither+' outside. '+counts[target]+' '+labels[target]+'.'+vennDiagram(['A','B'],[counts['only A'],counts['only B'],ab],counts.neither),i+51,[a+b,a+b-ab,ab,a-ab,b-ab,total-a-b+ab,counts['exactly one']].filter(n=>n!==counts[target]).slice(0,3));
+});
+const threeSets=[
+[[10,9,8,5,4,3,2,9],'exactly two'],[[12,11,7,4,3,5,3,5],'neither'],[[8,10,9,5,6,4,3,7],'only C'],[[13,8,7,5,3,6,4,6],'at least two'],[[9,12,11,4,6,5,3,10],'exactly one']
+];
+threeSets.forEach(([[ao,bo,co,x,y,z,abc,out],target],i)=>{
+ const total=ao+bo+co+x+y+z+abc+out;
+ const a=ao+x+y+abc,b=bo+x+z+abc,c=co+y+z+abc;
+ const n={'exactly two':x+y+z,neither:out,'only C':co,'at least two':x+y+z+abc,'exactly one':ao+bo+co}[target];
+ const wording={'only C':'are in C only',neither:'are outside all three sets','at least two':'are in at least two sets','exactly two':'are in exactly two sets','exactly one':'are in exactly one set'}[target];
+ venn.push(numeric('Among '+total+' students, A has '+a+', B has '+b+' and C has '+c+'. A and B share '+(x+abc)+', A and C share '+(y+abc)+', and B and C share '+(z+abc)+'. All three share '+abc+'. Pair counts include students in all three. How many '+wording+'?',vennDiagram(['A','B','C']),n,'Place '+abc+' in the centre. Subtract it from each pair total to get the pair-only regions '+x+', '+y+' and '+z+'. Then subtract the overlaps from each set total to get A only = '+ao+', B only = '+bo+', C only = '+co+'. The union is '+(total-out)+', so '+out+' are outside. The requested count is '+n+'.'+vennDiagram(['A','B','C'],[ao,bo,co,x,y,z,abc],out),i+71,[ao+bo+co,x+y+z,x+y+z+abc,total-out,out].filter(v=>v!==n).slice(0,3)));
+});
+const demoPoints=[[0,0,1],[1,0,0],[0,1,0],[0,2,0]];
+function reflectionLesson(axis){
+ const mirror=axis==='m';
+ const target=demoPoints.map(([x,y,c])=>[mirror?2-x:x,mirror?y:2-y,c]);
+ return '<p>'+ (mirror?'A vertical mirror reverses the columns while preserving the rows. An arrow pointing right will point left. Letters and symbols must also be reflected.':'A horizontal water line reverses the rows while preserving the columns. An arrow pointing up will point down. Left and right stay in the same order.')+'</p><ol><li>Find the reflection line.</li><li>Trace the coloured marker first. In this 3 × 3 grid, '+(mirror?'columns':'rows')+' 1 and 3 trade places and the middle stays fixed.</li><li>Check every remaining cell and keep its colour. A rotation usually moves both coordinates.</li></ol><div class="options"><div><strong>Original</strong>'+picture(demoPoints,axis)+'</div><div><button type="button" class="reveal" aria-expanded="false">Reveal reflected grid</button><div hidden>'+picture(target)+'</div></div></div><p>The answer options show just the reflected grid. Compare positions within each grid.</p>';
+}
+function puzzleTable(diagram){
+ const rows=diagram.slice(5,-6).trim().split('\n').map(row=>row.trim().split(/\s*→\s*|\s+/));
+ const head=rows[0][0]==='Top'?['Position','Column 1','Column 2','Column 3']:rows[0].length===4?['1st','2nd','3rd','4th']:/^[A-Z]$/.test(rows[0][0])?['Letter','Value']:['First number','Second number','Result'];
+ return '<table class="puzzle-table" aria-label="Missing Character puzzle"><thead><tr>'+head.map(v=>'<th scope="col">'+v+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map((v,j)=>j===0&&head[0]==='Position'?'<th scope="row">'+v+'</th>':v==='?'?'<td class="blank" aria-label="Missing value">?</td>':'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+}
+const topics=[
+ ['Missing Character','Look for a rule that fits every completed row.','<ol><li>Read the layout and label the inputs a and b.</li><li>Try a simple sum, difference or product. If it nearly fits, inspect the gap and test a small adjustment.</li><li>Check that rule against another complete row, then apply it to the missing entry.</li></ol><pre>2   4 → 10\n3   5 → 17\n4   6 →  ?</pre><p>The products are 8 and 15, each two below the printed result. Try a × b + 2. It fits both rows and gives 4 × 6 + 2 = <strong>26</strong>. The intended rule is the simplest one that fits the clues and choices.</p>',missing],
+ ['Mirror Images','Reflect across a vertical line.',reflectionLesson('m'),reflections('m')],
+ ['Water Images','Reflect across a horizontal line.',reflectionLesson('w'),reflections('w')],
+ ['Venn Diagrams','Fill the shared regions before the outside regions.','<p>Each circle is a set. Its total includes every region inside its boundary. The rectangle represents the whole class. <strong>At least one</strong> counts everything inside the circles. <strong>Exactly one</strong> counts only the separate parts.</p><ol><li>Put the shared count in the overlap.</li><li>Subtract it from each set total to get the two set-only regions.</li><li>Add the three inside regions for the union. Subtract the union from the class total for neither.</li></ol><p>Example with 30 students, A = 18, B = 14 and both = 6. The regions are A only = 12, both = 6 and B only = 8. That leaves 30 − 26 = <strong>4</strong> outside.</p>'+vennDiagram(['A','B'],[12,8,6],4)+'<p>For three sets, fill the centre first. Subtract the centre from inclusive pair counts before filling the three pair-only regions. Then fill each set-only region.</p>',venn]
+];
+missing[10]=numeric('The same rule runs left to right in each row. Find the missing number.', '<pre>  4    7   13   25\n  6    9   15   27\n  2    6   14    ?</pre>',30,'The gaps in the first row are +3, +6 and +12. The second row has the same gaps. In the third row the gaps start at +4 and +8, so double +8 to +16. Then 14 + 16 = 30.',61,[26,22,28]);
+missing[11]=numeric('Use the same rule in each column. What replaces the question mark?', '<pre>Top       3     5     7\nMiddle    2     2     4\nBottom    5    21     ?</pre>',33,'In the first column, (3 + 2) × (3 − 2) = 5. In the second, (5 + 2) × (5 − 2) = 21. Apply the same steps to the last column: (7 + 4) × (7 − 4) = 11 × 3 = 33.',62,[28,9,49]);
+missing[12]=numeric('Each letter is paired with a number using its alphabet position. Find the missing number.', '<pre>C → 12\nE → 30\nG → 56\nI →  ?</pre>',90,'A starts at position 1, so the four letters have ranks 3, 5, 7 and 9. Each shown number is the rank times the next rank: 3 × 4, 5 × 6 and 7 × 8. For I use 9 × 10 = 90.',63,[72,81,99]);
+topics[3][2]+='<h4>Worked three-set example</h4><p>Out of 25 pupils, 12 are in A, 11 in B and 8 in C. The inclusive pair counts are A and B = 5, A and C = 4, B and C = 3. All three share 2. Place 2 in the centre, giving pair-only regions 3, 2 and 1. A only is 12 − (3 + 2 + 2) = 5. B only is 11 − (3 + 1 + 2) = 5 and C only is 8 − (2 + 1 + 2) = 3. There are 3 + 2 + 1 = <strong>6 in exactly two</strong> and 6 + 2 = <strong>8 in at least two</strong>. The inside regions total 21, leaving 4 outside.</p>'+vennDiagram(['A','B','C'],[5,5,3,3,2,1,2],4);
+missing.forEach(q=>q.diagram=puzzleTable(q.diagram));
+topics[0][2]=topics[0][2].replace(/<pre>.*?<\/pre>/s,puzzleTable);
+const tricks=[
+ ['Check the direction first. A rule can run across rows, down columns or along a sequence.','Test sums, differences and products first. If a product nearly fits, compare the leftover in every completed row.','For letters, write A = 1 through Z = 26 as needed. For series, write the gaps between terms.','Test your full rule on every completed example, then check the answer choices.'],
+ ['Start with an asymmetric marker near the mirror. It should stay equally close to the line in the reflection.','With a vertical mirror, reverse the columns and keep the rows. Left/right arrows reverse while up/down arrows keep their direction.','Check a second marker at a different height. A 180° rotation changes both rows and columns.'],
+ ['Start with the marker nearest the water line. It should be nearest the line in the reflection too.','With a horizontal water line, reverse the rows and keep the columns. Up/down arrows reverse while left/right arrows keep their direction.','Use two markers in different columns to rule out a rotation or a left-right flip.'],
+ ['Fill overlaps first. For three sets, place the centre before filling pair-only regions.','Watch the wording. Both usually includes the centre when three sets are given. Exactly two excludes the centre, while at least two includes it.','For two sets, add the totals and subtract the overlap once to get the union. Neither = total − union.','Check your work by adding the regions inside each circle and then all regions in the rectangle.']
+];
+topics.forEach((topic,i)=>topic[2]+='<div class="tricks"><h4>Most important tricks</h4><ul>'+tricks[i].map(t=>'<li>'+t+'</li>').join('')+'</ul></div>');
+const letters='ABCD';
+const questionHTML=(q,i)=>'<article><h4>Question '+(i+1)+'</h4><p>'+q.prompt+'</p>'+q.diagram+'<div class="options" role="group" aria-label="Answer choices">'+q.options.map((option,j)=>'<button type="button" data-choice="'+j+'" aria-pressed="false"><strong>'+letters[j]+'</strong>'+(typeof q.answer==='number'?option:' · '+option)+'</button>').join('')+'</div><p class="feedback" role="status"></p><details><summary>Show worked solution</summary><div><p><strong>Answer '+letters[typeof q.answer==='number'?q.answer:q.options.indexOf(q.answer)]+'</strong></p>'+q.proof+'</div></details></article>';
+document.getElementById('nav').innerHTML=topics.map(([title],t)=>'<a href="#topic-'+t+'">'+title+'</a>').join('');
+document.getElementById('main').innerHTML=topics.map(([title,kicker,lesson,questions],t)=>'<section id="topic-'+t+'"><h2>'+title+'</h2><aside><h3>'+kicker+'</h3>'+lesson+'</aside><p class="score" aria-live="polite">0 of 15 solved</p>'+questions.map((q,i)=>(i===0||level(i)!==level(i-1)?'<h3 class="level">'+levels[level(i)]+'</h3>':'')+questionHTML(q,i)).join('')+'</section>').join('');
+document.querySelectorAll('.reveal').forEach(button=>button.addEventListener('click',()=>{
+ const panel=button.nextElementSibling;
+ panel.hidden=!panel.hidden;
+ button.setAttribute('aria-expanded',String(!panel.hidden));
+ button.textContent=panel.hidden?'Reveal reflected grid':'Hide reflected grid';
+}));
+topics.forEach((topic,t)=>{
+ const section=document.getElementById('topic-'+t), solved=new Set();
+ section.querySelectorAll('article').forEach((article,i)=>{
+  const q=topic[3][i], correct=typeof q.answer==='number'?q.answer:q.options.indexOf(q.answer);
+  const buttons=article.querySelectorAll('[data-choice]');
+  buttons.forEach((button,j)=>button.addEventListener('click',()=>{
+   buttons.forEach(b=>{b.classList.remove('wrong','right');b.setAttribute('aria-pressed','false')});
+   button.classList.add(j===correct?'right':'wrong');
+   button.setAttribute('aria-pressed','true');
+   article.querySelector('.feedback').textContent=j===correct?'Correct. Open the worked solution to check your method.':'Try again, or open the worked solution.';
+   if(j===correct)solved.add(i);
+   section.querySelector('.score').textContent=solved.size+' of 15 solved';
+  }));
+ });
+});
+</script></html>
